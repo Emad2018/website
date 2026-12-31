@@ -14,7 +14,7 @@ let page_sections =
                 },
                 {
                     "title": "Resume Generator",
-                    "ref": "projects/Resume/index.html",
+                    "ref": "projects/Resume/frontend/index.html",
                     "summary": `Generate a resume from JSON and save and load it to the cloud.`
                 }
 
