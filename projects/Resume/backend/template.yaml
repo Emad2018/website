@@ -1,0 +1,63 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CV Builder API (API Gateway + Lambda + DynamoDB). Creates a NEW stack and table.
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Website that may call the API, e.g. https://cv.example.com
+  AllowLegacyClaim:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+
+Resources:
+  Resumes:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: employeeId, AttributeType: S }]
+      KeySchema: [{ AttributeName: employeeId, KeyType: HASH }]
+      SSESpecification: { SSEEnabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowOrigin: !Sub "'${AllowedOrigin}'"
+        AllowHeaders: "'Content-Type,X-Profile-Key'"
+        AllowMethods: "'OPTIONS,GET,POST'"
+      MethodSettings:
+        - ResourcePath: /*
+          HttpMethod: '*'
+          ThrottlingRateLimit: 5
+          ThrottlingBurstLimit: 10
+
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: index.handler
+      Runtime: nodejs22.x
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Resumes
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          ALLOW_LEGACY_CLAIM: !Ref AllowLegacyClaim
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Resumes }
+      Events:
+        Get: { Type: Api, Properties: { RestApiId: !Ref Api, Path: /resume, Method: get } }
+        Post: { Type: Api, Properties: { RestApiId: !Ref Api, Path: /resume, Method: post } }
+
+Outputs:
+  ApiUrl:
+    Description: Put this in frontend/js/config.js
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/prod/resume

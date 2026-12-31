@@ -1,0 +1,55 @@
+/* The CV sheet. Shared rules first, then one small block per template. */
+.cv { --accent: #0f3a5f; --cv-font: Arial, sans-serif; --cv-size: 10.5pt;
+  color: #1f2937; font-family: var(--cv-font); font-size: var(--cv-size); line-height: 1.42;
+  font-variant-ligatures: none; overflow-wrap: break-word; }
+.cv * { margin: 0; padding: 0; box-sizing: border-box; }
+.cv a { color: inherit; text-decoration: none; }
+.cv-header { border-bottom: 2.5pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 10pt; }
+.cv h1 { color: var(--accent); font-size: 2.25em; line-height: 1.15; }
+.cv-headline { font-size: 1.22em; font-weight: 700; color: #374151; }
+.cv-contacts { display: flex; flex-wrap: wrap; column-gap: 14pt; margin-top: 4pt !important; color: var(--accent); }
+.cv-section { margin-bottom: 9pt; }
+.cv h2 { color: var(--accent); font-size: 1.24em; text-transform: uppercase; margin-bottom: 4pt; break-after: avoid; }
+.cv-h-line h2 { border-bottom: 1.5pt solid color-mix(in srgb, var(--accent) 28%, white); padding-bottom: 1pt; }
+.cv-h-rule h2 { border-top: .75pt solid var(--accent); border-bottom: .75pt solid var(--accent); padding: 1pt 0; }
+.cv-h-bar h2 { border-left: 5pt solid var(--accent); padding-left: 6pt; background: color-mix(in srgb, var(--accent) 9%, white); }
+.cv-entry { margin-bottom: 7pt; }
+.cv-entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; break-after: avoid; }
+.cv h3 { font-size: 1.07em; color: #111827; }
+.cv-date { white-space: nowrap; font-weight: 700; font-size: .94em; color: #4b5563; }
+.cv-subtitle { font-weight: 700; color: #4b5563; break-after: avoid; }
+.cv h4 { font-size: 1em; margin-top: 4pt; break-after: avoid; }
+.cv ul { padding-left: 15pt; }
+.cv li { margin-top: 1.5pt; break-inside: avoid; }
+.cv ul ul { list-style: circle; }
+.cv-meta { font-size: .95em; margin-top: 2pt !important; }
+.cv p { orphans: 2; widows: 2; }
+.cv-row { display: grid; grid-template-columns: 13.8em 1fr; gap: 10pt; padding: 3pt 0 !important;
+  border-bottom: .75pt solid #e5e7eb; break-inside: avoid; }
+.cv dt { font-weight: 700; color: var(--accent); }
+.cv dd:only-child { grid-column: 1 / -1; }
+
+.cv-t-european .cv-header { border-bottom-width: 1pt; border-top: 7pt solid var(--accent); padding-top: 9pt; }
+.cv-t-european .cv-headline { color: var(--accent); font-weight: 400; }
+.cv-t-european .cv-date { color: var(--accent); }
+
+.cv-t-classic .cv-header { text-align: center; border-bottom-width: 1pt; }
+.cv-t-classic .cv-contacts { justify-content: center; }
+.cv-t-classic h2 { text-align: center; }
+
+.cv-t-modern .cv-header { background: var(--accent); border: 0; border-radius: 6pt; padding: 12pt 14pt; }
+.cv-t-modern .cv-header * { color: #fff; }
+.cv-t-modern .cv-entry { border-left: 2pt solid color-mix(in srgb, var(--accent) 45%, white); padding-left: 8pt; }
+
+.cv-t-compact { line-height: 1.28; }
+.cv-t-compact h1 { font-size: 1.7em; }
+.cv-t-compact .cv-header { padding-bottom: 4pt; margin-bottom: 6pt; }
+.cv-t-compact .cv-section { margin-bottom: 5pt; }
+.cv-t-compact .cv-entry { margin-bottom: 3pt; }
+.cv-t-compact .cv-row { padding: 1pt 0 !important; }
+.cv-t-compact li { margin-top: 0; }
+
+.cv-columns { display: grid; grid-template-columns: minmax(0, 1fr) 31%; gap: 14pt; align-items: start; }
+.cv-aside { border-left: 1pt solid #d1d5db; padding-left: 10pt !important; font-size: .94em; }
+.cv-aside .cv-row { display: block; }
+.cv-aside .cv-entry-head { flex-direction: column; gap: 0; }

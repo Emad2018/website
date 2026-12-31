@@ -1,0 +1,5 @@
+# data/ holds real personal details: do not publish it
+data/
+out/
+node_modules/
+.aws-sam/

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Builder</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/cv.css">
+  <style id="page-css"></style>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>CV Builder</h1>
+    <div class="group">
+      <button type="button" id="new">New</button>
+      <button type="button" id="example">Example</button>
+      <label class="button">Import JSON<input type="file" id="import" accept=".json,application/json" hidden></label>
+      <button type="button" id="export">Export JSON</button>
+      <button type="button" id="print" class="primary">Print / Save PDF</button>
+    </div>
+    <div class="group">
+      <input id="profile-id" placeholder="Profile ID" aria-label="Profile ID" autocomplete="off">
+      <input id="access-key" type="password" placeholder="Access key (8+)" aria-label="Access key" autocomplete="off">
+      <button type="button" id="cloud-load">Load cloud</button>
+      <button type="button" id="cloud-save">Save cloud</button>
+    </div>
+    <div class="group">
+      <label>Template <select id="template"></select></label>
+      <label>Colour <input type="color" id="accent"></label>
+      <label>Font <select id="font">
+        <option value="">Template default</option><option value="arial">Arial</option><option value="calibri">Calibri</option>
+        <option value="georgia">Georgia</option><option value="times">Times New Roman</option><option value="verdana">Verdana</option>
+      </select></label>
+      <label>Headings <select id="heading">
+        <option value="">Template default</option><option value="line">Underline</option><option value="rule">Double rule</option>
+        <option value="bar">Side bar</option><option value="plain">Plain</option>
+      </select></label>
+      <label>Size <input type="number" id="size" min="9" max="12" step="0.5"></label>
+      <label><input type="checkbox" id="footer"> Page footer</label>
+      <button type="button" id="apply-order" title="Put sections in the order suggested for this template">Template order</button>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+
+  <main>
+    <div class="left">
+      <details class="panel check">
+        <summary><strong>CV check</strong> <span id="issue-count" class="badge"></span></summary>
+        <div class="panel-body">
+          <ul id="issues"></ul>
+          <label class="wide"><span>Paste a job advert to compare keywords</span><textarea id="job" rows="4"></textarea></label>
+          <div id="match"></div>
+        </div>
+      </details>
+      <div id="editor"></div>
+    </div>
+    <div id="preview"><div id="sheet"></div></div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

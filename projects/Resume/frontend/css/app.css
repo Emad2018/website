@@ -1,0 +1,62 @@
+/* Editor application only. The CV itself is styled in cv.css. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #1f2937; background: #eef1f5; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; background: #0f2a47; color: #fff; }
+.toolbar h1 { font-size: 17px; margin: 0; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#status { margin: 0 0 0 auto; color: #8fe3b0; }
+#status.error { color: #ffb4b4; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { padding: 5px 8px; border: 1px solid #c9d1dc; border-radius: 5px; background: #fff; color: #1f2937; }
+button, .button { padding: 5px 11px; border: 0; border-radius: 5px; background: #e5eaf1; color: #14263d; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+.primary { background: #2fb36a; color: #fff; }
+input[type=color] { padding: 0; width: 34px; height: 28px; vertical-align: middle; }
+#size { width: 62px; }
+#profile-id, #access-key { width: 140px; }
+
+body { display: flex; flex-direction: column; height: 100vh; }
+main { display: grid; grid-template-columns: minmax(330px, 42%) 1fr; grid-template-rows: minmax(0, 1fr); flex: 1; min-height: 0; }
+.left, #preview { overflow: auto; padding: 12px; }
+.panel { background: #fff; border: 1px solid #dbe1ea; border-radius: 8px; margin-bottom: 8px; }
+.panel > summary { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; }
+.panel > summary::before { content: '▸'; color: #64748b; }
+.panel[open] > summary::before { content: '▾'; }
+.panel-body { padding: 0 10px 10px; }
+.section-title { flex: 0 1 15em; min-width: 0; font-weight: 700; border-color: transparent; }
+.panel > summary .grow { align-self: stretch; min-width: 20px; }
+.handle { cursor: grab; color: #94a3b8; user-select: none; touch-action: none; }
+.icon { padding: 2px 7px; }
+.card { border: 1px solid #dbe1ea; background: #f8fafc; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.card-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+.grow { flex: 1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+label > span { display: block; font-size: 11px; color: #64748b; }
+.grid input, .grid select, .wide textarea, .wide input { width: 100%; }
+.wide { display: block; grid-column: 1 / -1; }
+.add { width: 100%; border: 1px dashed #aab6c6; background: transparent; }
+.badge { background: #e5eaf1; border-radius: 10px; padding: 0 8px; font-size: 12px; }
+#issues { padding-left: 18px; }
+#issues .fail { color: #b91c1c; }
+#issues .warn { color: #92600a; }
+#issues .ok { color: #157347; }
+.chip { display: inline-block; border-radius: 4px; padding: 0 6px; margin: 0 3px 3px 0; }
+.miss { background: #fde8e8; }
+.hit { background: #e3f6ea; }
+.hint { color: #64748b; font-size: 12px; }
+
+#sheet { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 15mm 17mm; background: #fff; box-shadow: 0 2px 14px #0002; }
+
+@media (max-width: 900px) {
+  body { display: block; height: auto; }
+  main { display: block; }
+  .left, #preview { overflow: visible; }
+}
+
+@media print {
+  body { display: block; height: auto; background: #fff; }
+  .toolbar, .left { display: none !important; }
+  main, #preview { display: block; height: auto; min-height: 0; overflow: visible; padding: 0; }
+  #sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; zoom: 1 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

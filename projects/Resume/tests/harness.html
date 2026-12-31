@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/frontend/css/cv.css">
+<style>body{margin:0;background:#fff}</style><style id="page"></style><div id="out"></div>
+<script type="module">
+import { normalize } from '/frontend/js/model/resume.js';
+import { renderResume, pageCss } from '/frontend/js/render/document.js';
+window.show = (data) => {
+  const r = normalize(data);
+  document.getElementById('page').textContent = pageCss(r);
+  document.getElementById('out').replaceChildren(renderResume(r));
+};
+window.ready = true;
+</script>
